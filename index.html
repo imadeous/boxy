@@ -4,10 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Boxy — Parametric Packaging Dieline Generator</title>
+    <title>Boxy — Parametric Packaging Dieline &amp; 3D Mockup Studio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -26,77 +26,206 @@
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js"></script>
 </head>
 
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen">
-    <div x-data="boxyCatalog()" x-init="init()">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen antialiased selection:bg-indigo-600 selection:text-white">
+    <div x-data="boxyLanding()" x-init="init()">
 
-        <!-- Top Navbar -->
-        <nav class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-                <a href="index.html" class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-600/30">
+        <!-- ==========================================
+             TOP NAVIGATION BAR
+        =========================================== -->
+        <nav class="sticky top-0 z-40 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+                <a href="index.html" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-600 group-hover:bg-indigo-700 text-white flex items-center justify-center shadow-md shadow-indigo-600/25 transition">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                         </svg>
                     </div>
                     <div>
                         <span class="font-extrabold text-lg tracking-tight block leading-none">Boxy</span>
-                        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Parametric Dieline Studio</span>
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">CAD Dieline Studio</span>
                     </div>
                 </a>
 
+                <div class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600 dark:text-slate-300">
+                    <a href="#catalog" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Box Styles</a>
+                    <a href="#capabilities" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Capabilities</a>
+                    <a href="#workflow" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Workflow</a>
+                    <a href="#exports" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Exports</a>
+                </div>
+
                 <div class="flex items-center gap-2">
+                    <a href="https://github.com/imadeous/boxy" target="_blank" rel="noopener" title="View on GitHub"
+                        class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 transition">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                        <span>GitHub</span>
+                    </a>
                     <button @click="toggleDarkMode()" title="Toggle Theme"
-                        class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-400 flex items-center justify-center transition">
+                        class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-indigo-400 flex items-center justify-center transition">
                         <svg x-show="!darkMode" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
                         <svg x-show="darkMode" x-cloak class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                     </button>
-                    <a href="studio.html?style=triangular-prism"
-                        class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-indigo-600/25 transition">
-                        Open Studio
+                    <a :href="'studio.html?style=' + heroStyleId"
+                        class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm shadow-indigo-600/25 flex items-center gap-1.5 transition">
+                        <span>Launch Studio</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
                     </a>
                 </div>
             </div>
         </nav>
 
-        <!-- Hero Section -->
-        <header class="relative overflow-hidden border-b border-slate-200 dark:border-slate-800 cad-backdrop">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-                <div class="max-w-3xl">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-semibold mb-4">
-                        <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
-                        <span>14 Production Box Styles · Interactive 3D Folding · Layered Mockups</span>
-                    </div>
-                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
-                        Precision parametric dielines for custom packaging.
-                    </h1>
-                    <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-                        Configure exact dimensions in <span class="font-mono font-semibold">mm</span>, <span class="font-mono font-semibold">cm</span>, or <span class="font-mono font-semibold">in</span>, test-fold your box live in 3D, check standard sheet fit, and export print-ready SVG, layered CAD DXF, or true vector PDFs.
-                    </p>
+        <!-- ==========================================
+             INTERACTIVE LIVE 3D HERO SECTION
+        =========================================== -->
+        <header class="relative overflow-hidden border-b border-slate-200 dark:border-slate-800/80 hero-cad-surface">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-                    <!-- Feature Pills -->
-                    <div class="mt-6 flex flex-wrap gap-2 text-xs font-medium text-slate-600 dark:text-slate-300">
-                        <span class="px-3 py-1.5 rounded-lg bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 shadow-xs">Cut / Crease / Bleed Layers</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 shadow-xs">Tiled A4 &amp; Letter Home Print</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 shadow-xs">Sliders + Exact Number Inputs</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 shadow-xs">Touch &amp; Mobile Ready</span>
+                    <!-- Left Editorial Copy & Actions -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 dark:bg-slate-900/90 border border-indigo-200 dark:border-indigo-800/80 text-indigo-700 dark:text-indigo-300 text-xs font-bold shadow-xs">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span class="font-mono">14 FEFCO &amp; ECMA Styles · 100% Browser CAD</span>
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
+                            Design precision
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-500 dark:from-indigo-400 dark:via-violet-400 dark:to-sky-400">packaging dielines</span>
+                            in seconds.
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+                            Generate production-grade cut, crease, and bleed geometry in <span class="font-mono font-semibold text-slate-800 dark:text-slate-100">mm</span>, <span class="font-mono font-semibold text-slate-800 dark:text-slate-100">cm</span>, or <span class="font-mono font-semibold text-slate-800 dark:text-slate-100">in</span>. Layer artwork on both sides of the sheet, test-fold live in 3D, and export true 1:1 CAD files with zero software install.
+                        </p>
+
+                        <!-- Primary CTAs -->
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <a :href="'studio.html?style=' + heroStyleId"
+                                class="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-lg shadow-indigo-600/25 flex items-center gap-2 transition active:scale-[0.98]">
+                                <span>Start Designing Free</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                            </a>
+                            <a href="#catalog"
+                                class="px-5 py-3.5 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-sm font-bold shadow-xs flex items-center gap-2 transition">
+                                <span>Browse 14 Styles</span>
+                                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                            </a>
+                        </div>
+
+                        <!-- Technical Feature Highlights -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-200/80 dark:border-slate-800/80">
+                            <div>
+                                <div class="text-xl font-extrabold font-mono-num text-slate-900 dark:text-white" x-text="styles.length || 14"></div>
+                                <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Box Standards</div>
+                            </div>
+                            <div>
+                                <div class="text-xl font-extrabold font-mono-num text-slate-900 dark:text-white">1:1 mm</div>
+                                <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">True Vector CAD</div>
+                            </div>
+                            <div>
+                                <div class="text-xl font-extrabold font-mono-num text-slate-900 dark:text-white">2-Sided</div>
+                                <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Out &amp; In Mockups</div>
+                            </div>
+                            <div>
+                                <div class="text-xl font-extrabold font-mono-num text-slate-900 dark:text-white">Zero</div>
+                                <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Signup or Watermark</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Interactive Live 3D Stage -->
+                    <div class="lg:col-span-6">
+                        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-2xl shadow-slate-900/10 dark:shadow-black/50 overflow-hidden">
+                            <!-- Stage Window Header -->
+                            <div class="px-4 py-3 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2 bg-slate-50/80 dark:bg-slate-900/80">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                                    <span class="ml-1.5 text-xs font-bold text-slate-800 dark:text-slate-100 truncate" x-text="heroStyle ? heroStyle.name : 'Mailer Box'"></span>
+                                    <span x-show="heroStyle && heroStyle.fefco" x-text="heroStyle ? heroStyle.fefco : ''"
+                                        class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800 text-[10px] font-mono font-bold text-indigo-700 dark:text-indigo-300 shrink-0"></span>
+                                </div>
+                                <a :href="'studio.html?style=' + heroStyleId"
+                                    class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">
+                                    Customize →
+                                </a>
+                            </div>
+
+                            <!-- Live 3D Interactive Canvas -->
+                            <div class="relative h-[320px] sm:h-[370px] bg-slate-100 dark:bg-slate-950">
+                                <canvas x-ref="heroCanvas" @pointerdown="heroAutoOrbit = false"
+                                    class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+                                <!-- Interactive Hint Badge -->
+                                <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-white/85 dark:bg-slate-900/85 backdrop-blur border border-slate-200/80 dark:border-slate-700/80 text-[10px] font-mono font-semibold text-slate-600 dark:text-slate-300 pointer-events-none">
+                                    LIVE 3D · Drag to orbit
+                                </div>
+
+                                <!-- Material Finish Swatches (Top Right) -->
+                                <div class="absolute top-3 right-3 flex items-center gap-1.5 bg-white/90 dark:bg-slate-900/90 backdrop-blur px-2 py-1.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 shadow-xs">
+                                    <template x-for="m in heroMaterials" :key="m.id">
+                                        <button type="button" @click="setHeroMaterial(m.id)" :title="m.name"
+                                            :class="heroMaterial === m.id ? 'ring-2 ring-indigo-500 ring-offset-1 dark:ring-offset-slate-900 scale-110' : 'opacity-75 hover:opacity-100'"
+                                            :style="`background:${m.swatch}`"
+                                            class="w-4 h-4 rounded-full border border-black/15 transition"></button>
+                                    </template>
+                                </div>
+
+                                <!-- Live Fold Scrubber Dock (Bottom) -->
+                                <div class="absolute bottom-3 left-3 right-3 bg-white/92 dark:bg-slate-900/92 backdrop-blur rounded-2xl border border-slate-200/90 dark:border-slate-700/80 px-3 py-2 shadow-lg flex items-center gap-3">
+                                    <button type="button" @click="toggleHeroPlay()"
+                                        :title="heroFoldPlaying ? 'Pause Fold Animation' : 'Animate Fold'"
+                                        class="w-7 h-7 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shrink-0 transition">
+                                        <svg x-show="!heroFoldPlaying" class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                        <svg x-show="heroFoldPlaying" x-cloak class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+                                    </button>
+                                    <div class="flex-1 flex items-center gap-2">
+                                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 shrink-0">Fold</span>
+                                        <input type="range" min="0" max="100" step="1" :value="Math.round(heroFoldPct)"
+                                            @input="onHeroFoldInput($event.target.value)"
+                                            aria-label="Hero 3D fold percentage"
+                                            class="boxy-range">
+                                        <span class="text-[11px] font-mono-num font-bold text-slate-700 dark:text-slate-200 w-9 text-right shrink-0"
+                                            x-text="Math.round(heroFoldPct) + '%'"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Featured Style Quick Switcher Pills -->
+                            <div class="p-3 bg-white dark:bg-slate-900 border-t border-slate-200/80 dark:border-slate-800 flex items-center gap-1.5 overflow-x-auto boxy-scroll">
+                                <template x-for="hs in heroFeaturedIds" :key="hs.id">
+                                    <button type="button" @click="setHeroStyle(hs.id)"
+                                        :class="heroStyleId === hs.id
+                                            ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+                                            : 'bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400'"
+                                        class="px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold whitespace-nowrap transition shrink-0"
+                                        x-text="hs.label"></button>
+                                </template>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </header>
 
-        <!-- Main Catalog -->
-        <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
+        <!-- ==========================================
+             MAIN CONTENT
+        =========================================== -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-20">
 
-            <!-- Saved Designs Strip (if user has any) -->
+            <!-- SAVED TEMPLATES RESUME STRIP (If User Has Saved Designs) -->
             <section x-show="savedDesigns.length > 0" x-cloak class="space-y-3">
                 <div class="flex items-center justify-between">
-                    <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Your Saved Templates</h2>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Continue From Your Saved Templates</h2>
+                    </div>
                     <span class="text-xs font-mono text-slate-400" x-text="savedDesigns.length + ' saved'"></span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                     <template x-for="item in savedDesigns.slice(0, 4)" :key="item.id">
                         <a :href="buildSavedUrl(item)"
-                            class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-600 shadow-xs flex items-center justify-between gap-2 transition">
+                            class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-xs flex items-center justify-between gap-2 transition">
                             <div class="min-w-0">
                                 <div class="text-sm font-bold text-slate-800 dark:text-white truncate" x-text="item.name"></div>
                                 <div class="text-[11px] text-slate-400 mt-0.5 truncate" x-text="item.styleName + ' · ' + item.savedAt"></div>
@@ -107,29 +236,37 @@
                 </div>
             </section>
 
-            <!-- Filter & Search Bar -->
-            <section class="space-y-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                        <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Packaging Styles</h2>
-                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Choose a structural dieline template to customize in the studio</p>
+            <!-- ==========================================
+                 PACKAGING STYLES CATALOG (ALL 14 STYLES)
+            =========================================== -->
+            <section id="catalog" class="scroll-mt-20 space-y-7">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+                    <div class="space-y-1.5">
+                        <div class="text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Structural Library</div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                            14 Production Packaging Styles
+                        </h2>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
+                            Every template includes exact cut/crease/bleed CAD layers, interactive 3D folding, board-thickness allowances, and dual-sided mockup mapping.
+                        </p>
                     </div>
 
+                    <!-- Search + Category Filter Controls -->
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                        <!-- Search -->
                         <div class="relative">
                             <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                            <input type="search" x-model="search" placeholder="Search styles or FEFCO..."
-                                class="w-full sm:w-56 pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <input type="search" x-model="search" placeholder="Search FEFCO 0476, hex, mailer..."
+                                class="w-full sm:w-60 pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         </div>
 
-                        <!-- Category Filter Pills -->
-                        <div class="flex items-center gap-1 bg-slate-200/70 dark:bg-slate-800/90 p-1 rounded-xl overflow-x-auto">
+                        <div class="flex items-center gap-1 bg-slate-200/75 dark:bg-slate-800/90 p-1 rounded-xl overflow-x-auto">
                             <template x-for="cat in categories" :key="cat">
-                                <button @click="category = cat"
+                                <button type="button" @click="category = cat"
                                     :class="category === cat ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'"
-                                    class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition"
-                                    x-text="cat"></button>
+                                    class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5">
+                                    <span x-text="cat"></span>
+                                    <span class="text-[10px] font-mono opacity-65" x-text="getCategoryCount(cat)"></span>
+                                </button>
                             </template>
                         </div>
                     </div>
@@ -138,56 +275,311 @@
                 <!-- Styles Grid -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                     <template x-for="st in filteredStyles" :key="st.id">
-                        <a :href="'studio.html?style=' + st.id"
-                            class="style-card group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-sm hover:shadow-xl overflow-hidden flex flex-col">
-                            <!-- Technical Dieline Preview Area -->
-                            <div class="relative p-7 flex items-center justify-center cad-backdrop border-b border-slate-200/80 dark:border-slate-800">
+                        <article class="style-card group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-xs hover:shadow-xl hover:shadow-indigo-950/5 dark:hover:shadow-black/40 overflow-hidden flex flex-col">
+                            <!-- Technical Dieline Preview -->
+                            <a :href="'studio.html?style=' + st.id"
+                                class="relative p-7 flex items-center justify-center cad-backdrop border-b border-slate-200/80 dark:border-slate-800 block">
                                 <span x-show="st.fefco" x-text="st.fefco"
-                                    class="absolute top-3 left-3 px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-white/90 dark:bg-slate-900/90 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700"></span>
+                                    class="absolute top-3 left-3 px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-white/95 dark:bg-slate-900/95 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-2xs"></span>
                                 <span x-text="st.category"
-                                    class="absolute top-3 right-3 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-white/90 dark:bg-slate-900/90 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700"></span>
+                                    class="absolute top-3 right-3 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-white/90 dark:bg-slate-900/90 text-slate-500 dark:text-slate-400 border border-slate-200/80 dark:border-slate-700/80"></span>
                                 <div class="card-svg w-36 h-36" :style="`color: ${st.accent}`" x-html="st.thumbnailSVG"></div>
-                            </div>
+                                <span class="absolute bottom-2.5 right-3 text-[10px] font-mono text-slate-400 dark:text-slate-500"
+                                    x-text="getDefaultSize(st)"></span>
+                            </a>
 
                             <!-- Card Body -->
                             <div class="p-5 flex-1 flex flex-col">
-                                <div class="flex items-start justify-between gap-2 mb-2">
-                                    <h3 class="text-base font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition"
-                                        x-text="st.name"></h3>
-                                    <svg class="w-4 h-4 text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                                    </svg>
-                                </div>
-                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4 flex-1"
-                                    x-text="st.description"></p>
-                                <div class="flex flex-wrap gap-1.5">
+                                <a :href="'studio.html?style=' + st.id" class="block group/title">
+                                    <div class="flex items-start justify-between gap-2 mb-1.5">
+                                        <h3 class="text-base font-bold text-slate-900 dark:text-white group-hover/title:text-indigo-600 dark:group-hover/title:text-indigo-400 transition"
+                                            x-text="st.name"></h3>
+                                    </div>
+                                    <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed mb-4"
+                                        x-text="st.description"></p>
+                                </a>
+
+                                <div class="flex flex-wrap gap-1.5 mb-4 mt-auto">
                                     <template x-for="b in st.badges" :key="b">
-                                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+                                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300"
                                             x-text="b"></span>
                                     </template>
                                 </div>
+
+                                <!-- Card Actions Footer -->
+                                <div class="pt-3 border-t border-slate-100 dark:border-slate-800/90 flex items-center gap-2">
+                                    <a :href="'studio.html?style=' + st.id"
+                                        class="flex-1 py-2 px-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-600 text-indigo-700 dark:text-indigo-300 hover:text-white text-xs font-bold text-center transition">
+                                        Customize in Studio
+                                    </a>
+                                    <button type="button" @click="openQuick3D(st)" title="Inspect & fold in 3D"
+                                        class="py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 hover:border-indigo-400 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition shrink-0">
+                                        <svg class="w-3.5 h-3.5 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                                        <span>3D</span>
+                                    </button>
+                                </div>
                             </div>
-                        </a>
+                        </article>
                     </template>
                 </div>
 
-                <div x-show="filteredStyles.length === 0" x-cloak class="text-center py-12 text-sm text-slate-500">
-                    No box styles match "<span x-text="search"></span>".
+                <div x-show="filteredStyles.length === 0" x-cloak class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 py-14 text-center space-y-2">
+                    <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">No box styles match "<span x-text="search"></span>".</p>
+                    <button type="button" @click="search = ''; category = 'All'"
+                        class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Reset filters</button>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 CAPABILITIES BENTO GRID
+            =========================================== -->
+            <section id="capabilities" class="scroll-mt-20 space-y-7">
+                <div class="space-y-1.5 max-w-2xl">
+                    <div class="text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Built for Production</div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                        Everything from structural CAD to client mockups
+                    </h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                        Engineered around real corrugated and folding-carton workflows—no plugins, subscriptions, or server round-trips.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
+                    <!-- Bento 1: Dual-Sided Mockup Studio (Large) -->
+                    <div class="md:col-span-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-xs">
+                        <div class="space-y-2.5">
+                            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-fuchsia-50 dark:bg-fuchsia-950/60 text-fuchsia-700 dark:text-fuchsia-300 text-[11px] font-bold">
+                                <span>Dual-Sided Layered Mockup Studio</span>
+                            </div>
+                            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">
+                                Brand the outside, the inside, or both sides
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
+                                Stack Full Offset backgrounds, JPG/PNG logos clipped cleanly to any panel, 4×6" thermal shipping labels, typography blocks, handling stamps, and live phone-scannable QR codes. Flip the 2D sheet to design mirrored back-print interiors and preview both sides right-reading in 3D.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Full Offset Fill &amp; Art</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">On-Face JPG / PNG</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Shipping Labels</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Live Scannable QR</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60">Outside / Inside / Duplex</span>
+                        </div>
+                    </div>
+
+                    <!-- Bento 2: Real-Time 3D Folding -->
+                    <div class="md:col-span-2 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 flex flex-col justify-between gap-5 shadow-xs">
+                        <div class="space-y-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Panel-for-Panel 3D</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Staggered fold animation from <span class="font-mono font-semibold">0%</span> flat blank to <span class="font-mono font-semibold">100%</span> locked box with split-screen editing, Kraft/White/Black/Sage board finishes, and accurate flap tucking.
+                            </p>
+                        </div>
+                        <div class="text-[11px] font-mono text-indigo-600 dark:text-indigo-400 font-semibold">Split 2D + 3D Desktop View</div>
+                    </div>
+
+                    <!-- Bento 3: Parametric Precision & Sheet Fit -->
+                    <div class="md:col-span-3 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 space-y-3 shadow-xs">
+                        <div class="flex items-center justify-between">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10m-7 6h13"/></svg>
+                            </div>
+                            <span class="text-[11px] font-mono font-semibold text-emerald-600 dark:text-emerald-400">mm · cm · in</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Parametric Precision &amp; Sheet Fit</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Paired sliders and direct number inputs with real-time blank area, internal volume, and one-click standard sheet overlays (<span class="font-mono">A4, Letter, A3, SRA3, A2, B2</span>) to check paper yield before cutting.
+                        </p>
+                    </div>
+
+                    <!-- Bento 4: Exports -->
+                    <div id="exports" class="scroll-mt-24 md:col-span-3 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 space-y-4 shadow-xs">
+                        <div class="flex items-center justify-between">
+                            <div class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                            </div>
+                            <span class="text-[11px] font-mono font-semibold text-slate-400">Print &amp; Laser Ready</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">True 1:1 CAD &amp; Mockup Exports</h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                                <div class="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400">SVG</div>
+                                <div class="text-[10px] text-slate-500 mt-0.5">Layered 1:1</div>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                                <div class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">DXF</div>
+                                <div class="text-[10px] text-slate-500 mt-0.5">CUT / FOLD</div>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                                <div class="text-xs font-mono font-bold text-rose-600 dark:text-rose-400">PDF</div>
+                                <div class="text-[10px] text-slate-500 mt-0.5">1:1 &amp; Tiled</div>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                                <div class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">PNG</div>
+                                <div class="text-[10px] text-slate-500 mt-0.5">300 DPI Proof</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 3-STEP WORKFLOW
+            =========================================== -->
+            <section id="workflow" class="scroll-mt-20 space-y-7">
+                <div class="text-center max-w-2xl mx-auto space-y-1.5">
+                    <div class="text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">How It Works</div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                        From blank dimensions to cut-ready packaging
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-3">
+                        <span class="inline-block px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 font-mono text-xs font-bold">01 · CONFIGURE</span>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white">Pick a standard &amp; dial dimensions</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Choose a FEFCO or specialty box style, pick a preset or enter exact length, width, height, and board thickness in mm, cm, or inches.
+                        </p>
+                    </div>
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-3">
+                        <span class="inline-block px-2.5 py-1 rounded-lg bg-fuchsia-50 dark:bg-fuchsia-950/70 text-fuchsia-600 dark:text-fuchsia-300 font-mono text-xs font-bold">02 · MOCKUP &amp; FOLD</span>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white">Layer artwork &amp; inspect in 3D</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Drop full-sheet patterns, on-face logos, shipping labels, and scannable QR codes onto the Outside or Inside, then scrub the 3D fold slider to inspect every flap.
+                        </p>
+                    </div>
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-3">
+                        <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-300 font-mono text-xs font-bold">03 · EXPORT 1:1</span>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white">Download print or cutter files</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Export AutoCAD DXF for laser/CNC cutters, 1:1 layered SVG for Illustrator, duplex PDF with artwork, or tiled A4/Letter sheets for quick desktop prototyping.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 BOTTOM CALL TO ACTION BANNER
+            =========================================== -->
+            <section class="relative overflow-hidden rounded-3xl bg-slate-900 dark:bg-indigo-950/70 border border-slate-800 dark:border-indigo-800/60 px-6 py-12 sm:px-12 sm:py-14 text-center">
+                <div class="absolute inset-0 opacity-20 pointer-events-none"
+                    style="background-image: radial-gradient(#818cf8 1px, transparent 1px); background-size: 22px 22px;"></div>
+                <div class="relative max-w-2xl mx-auto space-y-5">
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+                        Ready to build your custom dieline?
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-300">
+                        Open the studio directly in your browser—everything runs locally with instant 3D folding, dual-sided mockups, and exact 1:1 millimeter exports.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                        <a href="studio.html?style=mailer-box"
+                            class="px-6 py-3.5 rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-bold shadow-lg shadow-indigo-950/40 transition">
+                            Open Studio Now →
+                        </a>
+                        <a href="#catalog"
+                            class="px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 text-white border border-white/15 text-sm font-semibold transition">
+                            Explore All 14 Styles
+                        </a>
+                    </div>
                 </div>
             </section>
         </main>
 
-        <!-- Footer -->
-        <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 mt-12 py-8">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-                <p><strong class="text-slate-700 dark:text-slate-200">Boxy</strong> — Open-Source Parametric Packaging Dieline Generator</p>
-                <p class="font-mono">1:1 mm Vector SVG · Layered DXF · Vector &amp; Tiled PDF · Interactive 3D</p>
+        <!-- ==========================================
+             FOOTER
+        =========================================== -->
+        <footer class="border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-950 py-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                        </svg>
+                    </div>
+                    <span><strong class="text-slate-800 dark:text-slate-200">Boxy</strong> — Open-Source Parametric Packaging Studio</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-4 font-mono text-[11px]">
+                    <span>1:1 mm SVG</span>
+                    <span>·</span>
+                    <span>Layered DXF</span>
+                    <span>·</span>
+                    <span>Duplex &amp; Tiled PDF</span>
+                    <span>·</span>
+                    <a href="https://github.com/imadeous/boxy" target="_blank" rel="noopener" class="text-indigo-600 dark:text-indigo-400 hover:underline">GitHub</a>
+                </div>
             </div>
         </footer>
+
+        <!-- ==========================================
+             QUICK 3D PREVIEW MODAL (ANY OF 14 STYLES)
+        =========================================== -->
+        <div x-show="modalStyle" x-cloak @keydown.escape.window="closeQuick3D()"
+            class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs p-0 sm:p-4">
+            <div @click.outside="closeQuick3D()"
+                class="w-full sm:max-w-xl bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <h3 class="text-base font-bold text-slate-900 dark:text-white truncate" x-text="modalStyle ? modalStyle.name : ''"></h3>
+                            <span x-show="modalStyle && modalStyle.fefco" x-text="modalStyle ? modalStyle.fefco : ''"
+                                class="px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[10px] font-mono font-bold shrink-0"></span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-mono"
+                            x-text="modalStyle ? getDefaultSize(modalStyle) : ''"></p>
+                    </div>
+                    <button type="button" @click="closeQuick3D()"
+                        class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+
+                <div class="relative h-[300px] sm:h-[340px] bg-slate-100 dark:bg-slate-950">
+                    <canvas x-ref="modalCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+                    <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-white/85 dark:bg-slate-900/85 backdrop-blur border border-slate-200/80 dark:border-slate-700/80 text-[10px] font-mono font-semibold text-slate-600 dark:text-slate-300 pointer-events-none">
+                        Drag to orbit · Scroll to zoom
+                    </div>
+                    <div class="absolute top-3 right-3 flex items-center gap-1.5 bg-white/90 dark:bg-slate-900/90 backdrop-blur px-2 py-1.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
+                        <template x-for="m in heroMaterials" :key="m.id">
+                            <button type="button" @click="setModalMaterial(m.id)" :title="m.name"
+                                :class="modalMaterial === m.id ? 'ring-2 ring-indigo-500 ring-offset-1 dark:ring-offset-slate-900 scale-110' : 'opacity-75 hover:opacity-100'"
+                                :style="`background:${m.swatch}`"
+                                class="w-4 h-4 rounded-full border border-black/15 transition"></button>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="p-4 sm:p-5 space-y-4 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs font-bold text-slate-500 dark:text-slate-400 shrink-0">Fold</span>
+                        <input type="range" min="0" max="100" step="1" :value="modalFoldPct"
+                            @input="onModalFoldInput($event.target.value)"
+                            aria-label="Modal 3D fold percentage"
+                            class="boxy-range flex-1">
+                        <span class="text-xs font-mono-num font-bold text-slate-700 dark:text-slate-200 w-10 text-right"
+                            x-text="modalFoldPct + '%'"></span>
+                    </div>
+                    <div class="flex items-center justify-between gap-3">
+                        <button type="button" @click="closeQuick3D()"
+                            class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+                            Close
+                        </button>
+                        <a :href="modalStyle ? ('studio.html?style=' + modalStyle.id) : 'studio.html'"
+                            class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold text-center shadow-sm shadow-indigo-600/25 transition">
+                            Open in Studio →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <!-- Core Engine & All 14 Styles -->
+    <!-- Core Engine, Live 3D Engine & All 14 Styles -->
     <script src="js/boxy-core.js"></script>
+    <script src="js/boxy-3d.js"></script>
     <script src="js/styles/triangular-prism.js"></script>
     <script src="js/styles/tuck-end-box.js"></script>
     <script src="js/styles/mailer-box.js"></script>
@@ -203,33 +595,83 @@
     <script src="js/styles/fefco-0476.js"></script>
     <script src="js/styles/fefco-0485.js"></script>
     <script>
-        function boxyCatalog() {
+        function boxyLanding() {
             return {
                 styles: [],
-                categories: ['All', 'Retail', 'E-Commerce', 'Gift & Specialty'],
+                categories: ['All', 'E-Commerce', 'Retail', 'Gift & Specialty', 'FEFCO'],
                 category: 'All',
                 search: '',
                 darkMode: false,
                 savedDesigns: [],
 
+                // Interactive Hero 3D Stage State
+                heroStyleId: 'mailer-box',
+                heroMaterial: 'kraft',
+                heroFoldPct: 86,
+                heroFoldPlaying: false,
+                heroFoldDir: -1,
+                heroAutoOrbit: true,
+                heroRenderer: null,
+                _heroRaf: null,
+                heroFeaturedIds: [
+                    { id: 'mailer-box', label: 'Mailer 0427' },
+                    { id: 'fefco-0476', label: 'Octagonal 0476' },
+                    { id: 'fefco-0485', label: 'Display 0485' },
+                    { id: 'fefco-0462', label: 'Cut-Corner 0462' },
+                    { id: 'hexagon-box', label: 'Hexagon' },
+                    { id: 'triangular-prism', label: 'Triangular Prism' }
+                ],
+                heroMaterials: [
+                    { id: 'kraft', name: 'Kraft Board', swatch: '#cca272' },
+                    { id: 'white', name: 'Matte White', swatch: '#f1f5f9' },
+                    { id: 'charcoal', name: 'Matte Black', swatch: '#334155' },
+                    { id: 'sage', name: 'Sage Carton', swatch: '#94bca6' },
+                    { id: 'wireframe', name: 'CAD Blueprint', swatch: '#3b82f6' }
+                ],
+
+                // Quick 3D Preview Modal State
+                modalStyle: null,
+                modalFoldPct: 85,
+                modalMaterial: 'kraft',
+                modalRenderer: null,
+
                 init() {
                     this.styles = window.BoxyCore.getAllStyles();
+
                     if (localStorage.getItem('boxy_theme_v2') === 'dark') {
                         this.darkMode = true;
                         document.documentElement.classList.add('dark');
                     }
+
                     try {
                         const raw = localStorage.getItem('boxy_saved_designs_v2');
                         this.savedDesigns = raw ? JSON.parse(raw) : [];
                     } catch {
                         this.savedDesigns = [];
                     }
+
+                    this.$nextTick(() => {
+                        this.initHero3D();
+                    });
+
+                    window.addEventListener('resize', () => {
+                        if (this.heroRenderer) this.heroRenderer.render();
+                        if (this.modalRenderer) this.modalRenderer.render();
+                    });
+                },
+
+                get heroStyle() {
+                    return window.BoxyCore.getStyle(this.heroStyleId);
                 },
 
                 get filteredStyles() {
                     const q = this.search.trim().toLowerCase();
                     return this.styles.filter(st => {
-                        if (this.category !== 'All' && st.category !== this.category) return false;
+                        if (this.category === 'FEFCO') {
+                            if (!st.fefco || !st.fefco.toUpperCase().includes('FEFCO')) return false;
+                        } else if (this.category !== 'All' && st.category !== this.category) {
+                            return false;
+                        }
                         if (!q) return true;
                         return (
                             st.name.toLowerCase().includes(q) ||
@@ -238,6 +680,133 @@
                             st.badges.some(b => b.toLowerCase().includes(q))
                         );
                     });
+                },
+
+                getCategoryCount(cat) {
+                    if (cat === 'All') return this.styles.length;
+                    if (cat === 'FEFCO') return this.styles.filter(st => st.fefco && st.fefco.toUpperCase().includes('FEFCO')).length;
+                    return this.styles.filter(st => st.category === cat).length;
+                },
+
+                getDefaultSize(st) {
+                    try {
+                        const m = st.metrics(st.defaults);
+                        return m && m.assembled ? m.assembled : '';
+                    } catch {
+                        return '';
+                    }
+                },
+
+                // ==========================================
+                // HERO LIVE 3D ENGINE
+                // ==========================================
+                initHero3D() {
+                    const canvas = this.$refs.heroCanvas;
+                    if (!canvas || !window.Boxy3D) return;
+                    this.heroRenderer = new window.Boxy3D.Boxy3DRenderer(canvas);
+                    this.heroRenderer.yaw = -0.64;
+                    this.heroRenderer.pitch = -0.52;
+                    this.heroRenderer.setDarkMode(this.darkMode);
+                    this.heroRenderer.setMaterial(this.heroMaterial);
+                    this.heroRenderer.setFold(this.heroFoldPct / 100);
+                    this.setHeroStyle(this.heroStyleId);
+                    this.startHeroLoop();
+                },
+
+                startHeroLoop() {
+                    if (this._heroRaf) cancelAnimationFrame(this._heroRaf);
+                    let lastTs = performance.now();
+                    const tick = (now) => {
+                        const dt = Math.min(0.05, (now - lastTs) / 1000);
+                        lastTs = now;
+                        let dirty = false;
+
+                        if (this.heroRenderer && this.heroAutoOrbit && !this.heroRenderer._dragging) {
+                            this.heroRenderer.yaw += dt * 0.28;
+                            dirty = true;
+                        }
+                        if (this.heroRenderer && this.heroFoldPlaying) {
+                            this.heroFoldPct += this.heroFoldDir * dt * 38;
+                            if (this.heroFoldPct >= 100) {
+                                this.heroFoldPct = 100;
+                                this.heroFoldDir = -1;
+                            } else if (this.heroFoldPct <= 0) {
+                                this.heroFoldPct = 0;
+                                this.heroFoldDir = 1;
+                            }
+                            this.heroRenderer.foldT = this.heroFoldPct / 100;
+                            dirty = true;
+                        }
+                        if (dirty && this.heroRenderer) {
+                            this.heroRenderer.render();
+                        }
+                        this._heroRaf = requestAnimationFrame(tick);
+                    };
+                    this._heroRaf = requestAnimationFrame(tick);
+                },
+
+                setHeroStyle(styleId) {
+                    this.heroStyleId = styleId;
+                    if (!this.heroRenderer) return;
+                    const st = window.BoxyCore.getStyle(styleId);
+                    const model = st.build3D(st.defaults);
+                    this.heroRenderer.setModel(model);
+                },
+
+                setHeroMaterial(matId) {
+                    this.heroMaterial = matId;
+                    if (this.heroRenderer) this.heroRenderer.setMaterial(matId);
+                },
+
+                onHeroFoldInput(val) {
+                    this.heroFoldPlaying = false;
+                    this.heroFoldPct = Number(val);
+                    if (this.heroRenderer) this.heroRenderer.setFold(this.heroFoldPct / 100);
+                },
+
+                toggleHeroPlay() {
+                    this.heroFoldPlaying = !this.heroFoldPlaying;
+                    if (this.heroFoldPlaying) {
+                        if (this.heroFoldPct >= 99) this.heroFoldDir = -1;
+                        if (this.heroFoldPct <= 1) this.heroFoldDir = 1;
+                    }
+                },
+
+                // ==========================================
+                // QUICK 3D PREVIEW MODAL
+                // ==========================================
+                openQuick3D(st) {
+                    this.modalStyle = st;
+                    this.modalFoldPct = 85;
+                    this.modalMaterial = this.heroMaterial;
+                    this.$nextTick(() => {
+                        const canvas = this.$refs.modalCanvas;
+                        if (!canvas || !window.Boxy3D) return;
+                        if (!this.modalRenderer || this.modalRenderer.canvas !== canvas) {
+                            this.modalRenderer = new window.Boxy3D.Boxy3DRenderer(canvas);
+                        }
+                        this.modalRenderer.yaw = -0.64;
+                        this.modalRenderer.pitch = -0.52;
+                        this.modalRenderer.zoom = 1.0;
+                        this.modalRenderer.setDarkMode(this.darkMode);
+                        this.modalRenderer.setMaterial(this.modalMaterial);
+                        this.modalRenderer.setFold(this.modalFoldPct / 100);
+                        this.modalRenderer.setModel(st.build3D(st.defaults));
+                    });
+                },
+
+                closeQuick3D() {
+                    this.modalStyle = null;
+                },
+
+                onModalFoldInput(val) {
+                    this.modalFoldPct = Number(val);
+                    if (this.modalRenderer) this.modalRenderer.setFold(this.modalFoldPct / 100);
+                },
+
+                setModalMaterial(matId) {
+                    this.modalMaterial = matId;
+                    if (this.modalRenderer) this.modalRenderer.setMaterial(matId);
                 },
 
                 buildSavedUrl(item) {
@@ -250,6 +819,8 @@
                     this.darkMode = !this.darkMode;
                     document.documentElement.classList.toggle('dark', this.darkMode);
                     localStorage.setItem('boxy_theme_v2', this.darkMode ? 'dark' : 'light');
+                    if (this.heroRenderer) this.heroRenderer.setDarkMode(this.darkMode);
+                    if (this.modalRenderer) this.modalRenderer.setDarkMode(this.darkMode);
                 }
             };
         }
