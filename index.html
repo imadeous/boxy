@@ -4,269 +4,256 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Boxy - Packaging Designer</title>
+    <title>Boxy — Parametric Packaging Dieline Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        .style-card {
-            transition: all 0.3s ease;
-        }
-
-        .style-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
-
-        .style-card:hover .card-icon {
-            transform: scale(1.1);
-        }
-
-        .card-icon {
-            transition: transform 0.3s ease;
-        }
-    </style>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="stylesheet" href="css/boxy.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js"></script>
 </head>
 
-<body class="bg-gray-100 min-h-screen">
-    <!-- Header -->
-    <header class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-6 shadow-lg">
-        <div class="max-w-6xl mx-auto">
-            <div class="flex items-center gap-3 mb-2">
-                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                </svg>
-                <div>
-                    <h1 class="text-3xl font-bold">Boxy</h1>
-                    <p class="text-indigo-200 text-sm">Packaging Template Designer</p>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen">
+    <div x-data="boxyCatalog()" x-init="init()">
+
+        <!-- Top Navbar -->
+        <nav class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+                <a href="index.html" class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-600/30">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-lg tracking-tight block leading-none">Boxy</span>
+                        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Parametric Dieline Studio</span>
+                    </div>
+                </a>
+
+                <div class="flex items-center gap-2">
+                    <button @click="toggleDarkMode()" title="Toggle Theme"
+                        class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-400 flex items-center justify-center transition">
+                        <svg x-show="!darkMode" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                        <svg x-show="darkMode" x-cloak class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    </button>
+                    <a href="studio.html?style=triangular-prism"
+                        class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-indigo-600/25 transition">
+                        Open Studio
+                    </a>
                 </div>
             </div>
-            <p class="text-indigo-100 mt-4 max-w-2xl">
-                Design custom packaging templates with precise dimensions. Export to SVG, PNG, PDF, or DXF for cutting
-                machines.
-            </p>
-        </div>
-    </header>
+        </nav>
 
-    <!-- Main Content -->
-    <main class="max-w-6xl mx-auto px-6 py-10">
-        <h2 class="text-2xl font-bold text-gray-800 mb-2">Box Styles</h2>
-        <p class="text-gray-600 mb-8">Select a packaging style to start designing</p>
-
-        <!-- Style Cards Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Single Piece Folding Lid -->
-            <a href="styles/single-piece-folding-lid.html"
-                class="style-card bg-white rounded-xl shadow-md overflow-hidden block">
-                <div class="bg-gradient-to-br from-indigo-50 to-purple-50 p-8 flex items-center justify-center">
-                    <svg class="card-icon w-32 h-32 text-indigo-500" viewBox="0 0 100 100" fill="none"
-                        stroke="currentColor" stroke-width="1.5">
-                        <!-- Simplified box pattern preview -->
-                        <rect x="25" y="5" width="50" height="15" stroke-dasharray="3,2" />
-                        <rect x="25" y="20" width="50" height="25" />
-                        <rect x="25" y="45" width="50" height="15" />
-                        <rect x="25" y="60" width="50" height="25" />
-                        <rect x="25" y="85" width="50" height="10" />
-                        <!-- Side flaps -->
-                        <rect x="10" y="60" width="15" height="25" />
-                        <rect x="75" y="60" width="15" height="25" />
-                        <!-- Dust flaps -->
-                        <path d="M25 45 L15 50 L15 55 L25 60" stroke-dasharray="2,1" />
-                        <path d="M75 45 L85 50 L85 55 L75 60" stroke-dasharray="2,1" />
-                    </svg>
-                </div>
-                <div class="p-5">
-                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Single Piece Folding Lid</h3>
-                    <p class="text-gray-600 text-sm mb-3">
-                        Classic shoe box design with integrated lid. Features double-wall construction with interlocking
-                        tabs for durability.
-                    </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-2 py-1 bg-indigo-100 text-indigo-700 text-xs rounded-full">Double Wall</span>
-                        <span class="px-2 py-1 bg-purple-100 text-purple-700 text-xs rounded-full">Lock Tabs</span>
-                        <span class="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-full">Dust Flaps</span>
+        <!-- Hero Section -->
+        <header class="relative overflow-hidden border-b border-slate-200 dark:border-slate-800 cad-backdrop">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-semibold mb-4">
+                        <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                        <span>14 Production Box Styles · Interactive 3D Folding · Layered Mockups</span>
                     </div>
-                </div>
-            </a>
-
-            <!-- Triangular Prism Box -->
-            <a href="styles/triangular-prism.html"
-                class="style-card bg-white rounded-xl shadow-md overflow-hidden block">
-                <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-8 flex items-center justify-center">
-                    <svg class="card-icon w-32 h-32 text-amber-500" viewBox="0 0 100 100" fill="none"
-                        stroke="currentColor" stroke-width="1.5">
-                        <!-- Triangular prism pattern preview -->
-                        <rect x="10" y="30" width="25" height="40" />
-                        <rect x="35" y="30" width="25" height="40" />
-                        <rect x="60" y="30" width="25" height="40" />
-                        <!-- Top triangular flaps -->
-                        <polygon points="10,30 22,15 35,30" stroke-dasharray="2,1" />
-                        <polygon points="35,30 47,15 60,30" stroke-dasharray="2,1" />
-                        <polygon points="60,30 72,15 85,30" stroke-dasharray="2,1" />
-                        <!-- Bottom triangular flaps -->
-                        <polygon points="10,70 22,85 35,70" stroke-dasharray="2,1" />
-                        <polygon points="35,70 47,85 60,70" stroke-dasharray="2,1" />
-                        <polygon points="60,70 72,85 85,70" stroke-dasharray="2,1" />
-                        <!-- Lock tabs -->
-                        <rect x="68" y="10" width="8" height="5" />
-                        <rect x="68" y="85" width="8" height="5" />
-                    </svg>
-                </div>
-                <div class="p-5">
-                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Triangular Prism Box</h3>
-                    <p class="text-gray-600 text-sm mb-3">
-                        Toblerone-style triangular box with interlocking end flaps. No glue required - folds and locks
-                        securely.
+                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+                        Precision parametric dielines for custom packaging.
+                    </h1>
+                    <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Configure exact dimensions in <span class="font-mono font-semibold">mm</span>, <span class="font-mono font-semibold">cm</span>, or <span class="font-mono font-semibold">in</span>, test-fold your box live in 3D, check standard sheet fit, and export print-ready SVG, layered CAD DXF, or true vector PDFs.
                     </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-2 py-1 bg-amber-100 text-amber-700 text-xs rounded-full">No Glue</span>
-                        <span class="px-2 py-1 bg-orange-100 text-orange-700 text-xs rounded-full">Lock Tabs</span>
-                        <span class="px-2 py-1 bg-yellow-100 text-yellow-700 text-xs rounded-full">Triangular</span>
-                    </div>
-                </div>
-            </a>
 
-            <!-- Coming Soon Card 1 -->
-            <div class="style-card bg-white rounded-xl shadow-md overflow-hidden opacity-60 cursor-not-allowed">
-                <div class="bg-gradient-to-br from-gray-50 to-gray-100 p-8 flex items-center justify-center">
-                    <svg class="card-icon w-32 h-32 text-gray-400" viewBox="0 0 100 100" fill="none"
-                        stroke="currentColor" stroke-width="1.5">
-                        <!-- Tuck end box preview -->
-                        <rect x="25" y="20" width="50" height="60" />
-                        <path d="M25 20 L25 10 L75 10 L75 20" />
-                        <path d="M25 80 L25 90 L75 90 L75 80" />
-                        <rect x="10" y="35" width="15" height="30" stroke-dasharray="2,1" />
-                        <rect x="75" y="35" width="15" height="30" stroke-dasharray="2,1" />
-                    </svg>
-                </div>
-                <div class="p-5">
-                    <div class="flex items-center gap-2 mb-2">
-                        <h3 class="text-lg font-semibold text-gray-500">Tuck End Box</h3>
-                        <span class="px-2 py-0.5 bg-gray-200 text-gray-600 text-xs rounded-full">Coming Soon</span>
-                    </div>
-                    <p class="text-gray-500 text-sm mb-3">
-                        Simple tuck-end closure box ideal for retail packaging and product displays.
-                    </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-2 py-1 bg-gray-100 text-gray-500 text-xs rounded-full">Tuck Closure</span>
-                        <span class="px-2 py-1 bg-gray-100 text-gray-500 text-xs rounded-full">Single Wall</span>
+                    <!-- Feature Pills -->
+                    <div class="mt-6 flex flex-wrap gap-2 text-xs font-medium text-slate-600 dark:text-slate-300">
+                        <span class="px-3 py-1.5 rounded-lg bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 shadow-xs">Cut / Crease / Bleed Layers</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 shadow-xs">Tiled A4 &amp; Letter Home Print</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 shadow-xs">Sliders + Exact Number Inputs</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 shadow-xs">Touch &amp; Mobile Ready</span>
                     </div>
                 </div>
             </div>
+        </header>
 
-            <!-- Coming Soon Card 2 -->
-            <div class="style-card bg-white rounded-xl shadow-md overflow-hidden opacity-60 cursor-not-allowed">
-                <div class="bg-gradient-to-br from-gray-50 to-gray-100 p-8 flex items-center justify-center">
-                    <svg class="card-icon w-32 h-32 text-gray-400" viewBox="0 0 100 100" fill="none"
-                        stroke="currentColor" stroke-width="1.5">
-                        <!-- Mailer box preview -->
-                        <rect x="20" y="25" width="60" height="50" />
-                        <path d="M20 25 L50 5 L80 25" stroke-dasharray="3,2" />
-                        <rect x="30" y="75" width="40" height="15" stroke-dasharray="2,1" />
-                        <path d="M20 75 L20 85 L30 90" stroke-dasharray="2,1" />
-                        <path d="M80 75 L80 85 L70 90" stroke-dasharray="2,1" />
-                    </svg>
+        <!-- Main Catalog -->
+        <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
+
+            <!-- Saved Designs Strip (if user has any) -->
+            <section x-show="savedDesigns.length > 0" x-cloak class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Your Saved Templates</h2>
+                    <span class="text-xs font-mono text-slate-400" x-text="savedDesigns.length + ' saved'"></span>
                 </div>
-                <div class="p-5">
-                    <div class="flex items-center gap-2 mb-2">
-                        <h3 class="text-lg font-semibold text-gray-500">Mailer Box</h3>
-                        <span class="px-2 py-0.5 bg-gray-200 text-gray-600 text-xs rounded-full">Coming Soon</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <template x-for="item in savedDesigns.slice(0, 4)" :key="item.id">
+                        <a :href="buildSavedUrl(item)"
+                            class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-600 shadow-xs flex items-center justify-between gap-2 transition">
+                            <div class="min-w-0">
+                                <div class="text-sm font-bold text-slate-800 dark:text-white truncate" x-text="item.name"></div>
+                                <div class="text-[11px] text-slate-400 mt-0.5 truncate" x-text="item.styleName + ' · ' + item.savedAt"></div>
+                            </div>
+                            <svg class="w-4 h-4 text-indigo-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </a>
+                    </template>
+                </div>
+            </section>
+
+            <!-- Filter & Search Bar -->
+            <section class="space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Packaging Styles</h2>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Choose a structural dieline template to customize in the studio</p>
                     </div>
-                    <p class="text-gray-500 text-sm mb-3">
-                        E-commerce friendly design with roll-over lid and secure closure tabs.
-                    </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-2 py-1 bg-gray-100 text-gray-500 text-xs rounded-full">Roll Lid</span>
-                        <span class="px-2 py-1 bg-gray-100 text-gray-500 text-xs rounded-full">Self-Lock</span>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                        <!-- Search -->
+                        <div class="relative">
+                            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                            <input type="search" x-model="search" placeholder="Search styles or FEFCO..."
+                                class="w-full sm:w-56 pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+
+                        <!-- Category Filter Pills -->
+                        <div class="flex items-center gap-1 bg-slate-200/70 dark:bg-slate-800/90 p-1 rounded-xl overflow-x-auto">
+                            <template x-for="cat in categories" :key="cat">
+                                <button @click="category = cat"
+                                    :class="category === cat ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'"
+                                    class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition"
+                                    x-text="cat"></button>
+                            </template>
+                        </div>
                     </div>
                 </div>
+
+                <!-- Styles Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <template x-for="st in filteredStyles" :key="st.id">
+                        <a :href="'studio.html?style=' + st.id"
+                            class="style-card group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-sm hover:shadow-xl overflow-hidden flex flex-col">
+                            <!-- Technical Dieline Preview Area -->
+                            <div class="relative p-7 flex items-center justify-center cad-backdrop border-b border-slate-200/80 dark:border-slate-800">
+                                <span x-show="st.fefco" x-text="st.fefco"
+                                    class="absolute top-3 left-3 px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-white/90 dark:bg-slate-900/90 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700"></span>
+                                <span x-text="st.category"
+                                    class="absolute top-3 right-3 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-white/90 dark:bg-slate-900/90 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700"></span>
+                                <div class="card-svg w-36 h-36" :style="`color: ${st.accent}`" x-html="st.thumbnailSVG"></div>
+                            </div>
+
+                            <!-- Card Body -->
+                            <div class="p-5 flex-1 flex flex-col">
+                                <div class="flex items-start justify-between gap-2 mb-2">
+                                    <h3 class="text-base font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition"
+                                        x-text="st.name"></h3>
+                                    <svg class="w-4 h-4 text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                    </svg>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4 flex-1"
+                                    x-text="st.description"></p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <template x-for="b in st.badges" :key="b">
+                                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+                                            x-text="b"></span>
+                                    </template>
+                                </div>
+                            </div>
+                        </a>
+                    </template>
+                </div>
+
+                <div x-show="filteredStyles.length === 0" x-cloak class="text-center py-12 text-sm text-slate-500">
+                    No box styles match "<span x-text="search"></span>".
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 mt-12 py-8">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+                <p><strong class="text-slate-700 dark:text-slate-200">Boxy</strong> — Open-Source Parametric Packaging Dieline Generator</p>
+                <p class="font-mono">1:1 mm Vector SVG · Layered DXF · Vector &amp; Tiled PDF · Interactive 3D</p>
             </div>
+        </footer>
+    </div>
 
-            <!-- Coming Soon Card 3 -->
-            <div class="style-card bg-white rounded-xl shadow-md overflow-hidden opacity-60 cursor-not-allowed">
-                <div class="bg-gradient-to-br from-gray-50 to-gray-100 p-8 flex items-center justify-center">
-                    <svg class="card-icon w-32 h-32 text-gray-400" viewBox="0 0 100 100" fill="none"
-                        stroke="currentColor" stroke-width="1.5">
-                        <!-- Pillow box preview -->
-                        <ellipse cx="50" cy="15" rx="35" ry="10" />
-                        <ellipse cx="50" cy="85" rx="35" ry="10" />
-                        <path d="M15 15 Q10 50 15 85" />
-                        <path d="M85 15 Q90 50 85 85" />
-                    </svg>
-                </div>
-                <div class="p-5">
-                    <div class="flex items-center gap-2 mb-2">
-                        <h3 class="text-lg font-semibold text-gray-500">Pillow Box</h3>
-                        <span class="px-2 py-0.5 bg-gray-200 text-gray-600 text-xs rounded-full">Coming Soon</span>
-                    </div>
-                    <p class="text-gray-500 text-sm mb-3">
-                        Elegant curved design perfect for gifts, jewelry, and small items.
-                    </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-2 py-1 bg-gray-100 text-gray-500 text-xs rounded-full">Curved Ends</span>
-                        <span class="px-2 py-1 bg-gray-100 text-gray-500 text-xs rounded-full">Gift Ready</span>
-                    </div>
-                </div>
-            </div>
+    <!-- Core Engine & All 14 Styles -->
+    <script src="js/boxy-core.js"></script>
+    <script src="js/styles/triangular-prism.js"></script>
+    <script src="js/styles/tuck-end-box.js"></script>
+    <script src="js/styles/mailer-box.js"></script>
+    <script src="js/styles/pillow-box.js"></script>
+    <script src="js/styles/sleeve-tray.js"></script>
+    <script src="js/styles/hexagon-box.js"></script>
+    <script src="js/styles/hexagon-tear-strip.js"></script>
+    <script src="js/styles/fefco-0216.js"></script>
+    <script src="js/styles/fefco-0227.js"></script>
+    <script src="js/styles/fefco-0444.js"></script>
+    <script src="js/styles/fefco-0462.js"></script>
+    <script src="js/styles/fefco-0475.js"></script>
+    <script src="js/styles/fefco-0476.js"></script>
+    <script src="js/styles/fefco-0485.js"></script>
+    <script>
+        function boxyCatalog() {
+            return {
+                styles: [],
+                categories: ['All', 'Retail', 'E-Commerce', 'Gift & Specialty'],
+                category: 'All',
+                search: '',
+                darkMode: false,
+                savedDesigns: [],
 
-            <!-- Coming Soon Card 4 -->
-            <div class="style-card bg-white rounded-xl shadow-md overflow-hidden opacity-60 cursor-not-allowed">
-                <div class="bg-gradient-to-br from-gray-50 to-gray-100 p-8 flex items-center justify-center">
-                    <svg class="card-icon w-32 h-32 text-gray-400" viewBox="0 0 100 100" fill="none"
-                        stroke="currentColor" stroke-width="1.5">
-                        <!-- Sleeve box preview -->
-                        <rect x="15" y="30" width="70" height="40" />
-                        <rect x="25" y="35" width="50" height="30" stroke-dasharray="3,2" />
-                        <path d="M85 30 L95 35 L95 65 L85 70" />
-                    </svg>
-                </div>
-                <div class="p-5">
-                    <div class="flex items-center gap-2 mb-2">
-                        <h3 class="text-lg font-semibold text-gray-500">Sleeve & Tray</h3>
-                        <span class="px-2 py-0.5 bg-gray-200 text-gray-600 text-xs rounded-full">Coming Soon</span>
-                    </div>
-                    <p class="text-gray-500 text-sm mb-3">
-                        Two-piece design with sliding sleeve. Premium feel for high-end products.
-                    </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-2 py-1 bg-gray-100 text-gray-500 text-xs rounded-full">Two Piece</span>
-                        <span class="px-2 py-1 bg-gray-100 text-gray-500 text-xs rounded-full">Premium</span>
-                    </div>
-                </div>
-            </div>
+                init() {
+                    this.styles = window.BoxyCore.getAllStyles();
+                    if (localStorage.getItem('boxy_theme_v2') === 'dark') {
+                        this.darkMode = true;
+                        document.documentElement.classList.add('dark');
+                    }
+                    try {
+                        const raw = localStorage.getItem('boxy_saved_designs_v2');
+                        this.savedDesigns = raw ? JSON.parse(raw) : [];
+                    } catch {
+                        this.savedDesigns = [];
+                    }
+                },
 
-            <!-- Coming Soon Card 5 -->
-            <div class="style-card bg-white rounded-xl shadow-md overflow-hidden opacity-60 cursor-not-allowed">
-                <div class="bg-gradient-to-br from-gray-50 to-gray-100 p-8 flex items-center justify-center">
-                    <svg class="card-icon w-32 h-32 text-gray-400" viewBox="0 0 100 100" fill="none"
-                        stroke="currentColor" stroke-width="1.5">
-                        <!-- Hexagon box preview -->
-                        <polygon points="50,10 85,30 85,70 50,90 15,70 15,30" />
-                        <polygon points="50,25 70,35 70,65 50,75 30,65 30,35" stroke-dasharray="3,2" />
-                    </svg>
-                </div>
-                <div class="p-5">
-                    <div class="flex items-center gap-2 mb-2">
-                        <h3 class="text-lg font-semibold text-gray-500">Hexagon Box</h3>
-                        <span class="px-2 py-0.5 bg-gray-200 text-gray-600 text-xs rounded-full">Coming Soon</span>
-                    </div>
-                    <p class="text-gray-500 text-sm mb-3">
-                        Eye-catching hexagonal shape ideal for cosmetics and specialty items.
-                    </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-2 py-1 bg-gray-100 text-gray-500 text-xs rounded-full">Hexagonal</span>
-                        <span class="px-2 py-1 bg-gray-100 text-gray-500 text-xs rounded-full">Specialty</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </main>
+                get filteredStyles() {
+                    const q = this.search.trim().toLowerCase();
+                    return this.styles.filter(st => {
+                        if (this.category !== 'All' && st.category !== this.category) return false;
+                        if (!q) return true;
+                        return (
+                            st.name.toLowerCase().includes(q) ||
+                            st.description.toLowerCase().includes(q) ||
+                            (st.fefco && st.fefco.toLowerCase().includes(q)) ||
+                            st.badges.some(b => b.toLowerCase().includes(q))
+                        );
+                    });
+                },
 
-    <!-- Footer -->
-    <footer class="bg-white border-t border-gray-200 mt-12 py-6">
-        <div class="max-w-6xl mx-auto px-6 text-center text-gray-500 text-sm">
-            <p>Boxy - Open Source Packaging Template Designer</p>
-        </div>
-    </footer>
+                buildSavedUrl(item) {
+                    const payload = { u: item.unit || 'mm', p: item.params };
+                    const encoded = btoa(encodeURIComponent(JSON.stringify(payload)));
+                    return `studio.html?style=${encodeURIComponent(item.styleId)}&state=${encodeURIComponent(encoded)}`;
+                },
+
+                toggleDarkMode() {
+                    this.darkMode = !this.darkMode;
+                    document.documentElement.classList.toggle('dark', this.darkMode);
+                    localStorage.setItem('boxy_theme_v2', this.darkMode ? 'dark' : 'light');
+                }
+            };
+        }
+    </script>
 </body>
 
 </html>
