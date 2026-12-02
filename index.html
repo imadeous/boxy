@@ -48,7 +48,7 @@
 
                 <div class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600 dark:text-slate-300">
                     <a href="#catalog" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Box Styles</a>
-                    <a href="#capabilities" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Capabilities</a>
+                    <a href="#features" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Features</a>
                     <a href="#workflow" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Workflow</a>
                     <a href="#exports" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Exports</a>
                 </div>
@@ -331,97 +331,391 @@
             </section>
 
             <!-- ==========================================
-                 CAPABILITIES BENTO GRID
+                 INTERACTIVE FEATURE SHOWCASE SECTION
             =========================================== -->
-            <section id="capabilities" class="scroll-mt-20 space-y-7">
-                <div class="space-y-1.5 max-w-2xl">
-                    <div class="text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Built for Production</div>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                        Everything from structural CAD to client mockups
-                    </h2>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">
-                        Engineered around real corrugated and folding-carton workflows—no plugins, subscriptions, or server round-trips.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
-                    <!-- Bento 1: Dual-Sided Mockup Studio (Large) -->
-                    <div class="md:col-span-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-xs">
-                        <div class="space-y-2.5">
-                            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-fuchsia-50 dark:bg-fuchsia-950/60 text-fuchsia-700 dark:text-fuchsia-300 text-[11px] font-bold">
-                                <span>Dual-Sided Layered Mockup Studio</span>
-                            </div>
-                            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">
-                                Brand the outside, the inside, or both sides
-                            </h3>
-                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
-                                Stack Full Offset backgrounds, JPG/PNG logos clipped cleanly to any panel, 4×6" thermal shipping labels, typography blocks, handling stamps, and live phone-scannable QR codes. Flip the 2D sheet to design mirrored back-print interiors and preview both sides right-reading in 3D.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Full Offset Fill &amp; Art</span>
-                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">On-Face JPG / PNG</span>
-                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Shipping Labels</span>
-                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Live Scannable QR</span>
-                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60">Outside / Inside / Duplex</span>
-                        </div>
-                    </div>
-
-                    <!-- Bento 2: Real-Time 3D Folding -->
-                    <div class="md:col-span-2 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 flex flex-col justify-between gap-5 shadow-xs">
-                        <div class="space-y-2.5">
-                            <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-                            </div>
-                            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Panel-for-Panel 3D</h3>
-                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                                Staggered fold animation from <span class="font-mono font-semibold">0%</span> flat blank to <span class="font-mono font-semibold">100%</span> locked box with split-screen editing, Kraft/White/Black/Sage board finishes, and accurate flap tucking.
-                            </p>
-                        </div>
-                        <div class="text-[11px] font-mono text-indigo-600 dark:text-indigo-400 font-semibold">Split 2D + 3D Desktop View</div>
-                    </div>
-
-                    <!-- Bento 3: Parametric Precision & Sheet Fit -->
-                    <div class="md:col-span-3 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 space-y-3 shadow-xs">
-                        <div class="flex items-center justify-between">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10m-7 6h13"/></svg>
-                            </div>
-                            <span class="text-[11px] font-mono font-semibold text-emerald-600 dark:text-emerald-400">mm · cm · in</span>
-                        </div>
-                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Parametric Precision &amp; Sheet Fit</h3>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                            Paired sliders and direct number inputs with real-time blank area, internal volume, and one-click standard sheet overlays (<span class="font-mono">A4, Letter, A3, SRA3, A2, B2</span>) to check paper yield before cutting.
+            <section id="features" class="scroll-mt-20 space-y-10">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div class="space-y-1.5 max-w-2xl">
+                        <div class="text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Studio Features</div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                            Every tool you need from dieline CAD to finished mockup
+                        </h2>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">
+                            Click through the studio modules below—everything runs live in your browser with zero plugins, accounts, or watermarks.
                         </p>
                     </div>
+                    <a href="studio.html?style=mailer-box"
+                        class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">
+                        <span>Try all features in Studio</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </a>
+                </div>
 
-                    <!-- Bento 4: Exports -->
-                    <div id="exports" class="scroll-mt-24 md:col-span-3 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 space-y-4 shadow-xs">
-                        <div class="flex items-center justify-between">
-                            <div class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <!-- Interactive 4-Tab Feature Spotlight -->
+                <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg shadow-slate-900/5 dark:shadow-black/30 overflow-hidden">
+                    <!-- Feature Tab Navigation Bar -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/50">
+                        <template x-for="ft in featureTabs" :key="ft.id">
+                            <button type="button" @click="activeFeatureTab = ft.id"
+                                :class="activeFeatureTab === ft.id
+                                    ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 border-b-2 border-b-indigo-600 dark:border-b-indigo-400'
+                                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border-b-2 border-b-transparent'"
+                                class="px-4 py-3.5 text-left transition flex items-center gap-2.5 border-r border-slate-200/70 dark:border-slate-800/70 last:border-r-0">
+                                <span class="w-2 h-2 rounded-full shrink-0"
+                                    :class="activeFeatureTab === ft.id ? 'bg-indigo-600 dark:bg-indigo-400' : 'bg-slate-300 dark:bg-slate-700'"></span>
+                                <div class="min-w-0">
+                                    <div class="text-xs sm:text-sm font-bold truncate" x-text="ft.title"></div>
+                                    <div class="text-[10px] text-slate-400 truncate hidden sm:block" x-text="ft.subtitle"></div>
+                                </div>
+                            </button>
+                        </template>
+                    </div>
+
+                    <!-- TAB 1: DUAL-SIDED MOCKUP STUDIO -->
+                    <div x-show="activeFeatureTab === 'mockup'" class="p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-5 space-y-5">
+                            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-fuchsia-50 dark:bg-fuchsia-950/60 text-fuchsia-700 dark:text-fuchsia-300 text-[11px] font-bold">
+                                <span>Layered Outside &amp; Inside Artwork</span>
                             </div>
-                            <span class="text-[11px] font-mono font-semibold text-slate-400">Print &amp; Laser Ready</span>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug">
+                                Design both sides of the sheet with stackable mockup layers
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Stack Full Offset prints, JPG/PNG logos clipped cleanly to any panel, 4×6" thermal shipping labels, textboxes, and phone-scannable QR codes. Assign each layer to <strong class="text-slate-800 dark:text-slate-200">Outside</strong>, <strong class="text-slate-800 dark:text-slate-200">Inside</strong>, or <strong class="text-slate-800 dark:text-slate-200">Both Sides</strong>—artwork stays right-reading on both faces in 3D and exports mirrored for duplex printing.
+                            </p>
+                            <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span><span>Full Offset JPG/PNG + base color fill clipped to dieline</span></li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-fuchsia-500"></span><span>On-Face graphics, thermal shipping labels &amp; live ISO QR codes</span></li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span>Per-layer Outside / Inside / Both Sides with zero bleed-through</span></li>
+                            </ul>
                         </div>
-                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">True 1:1 CAD &amp; Mockup Exports</h3>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-                            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
-                                <div class="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400">SVG</div>
-                                <div class="text-[10px] text-slate-500 mt-0.5">Layered 1:1</div>
+
+                        <!-- Interactive Dual-Side Mockup Visual Preview -->
+                        <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 cad-backdrop p-4 sm:p-5 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400">INTERACTIVE PREVIEW · SHEET SIDE</span>
+                                <div class="inline-flex bg-white dark:bg-slate-900 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-2xs">
+                                    <button type="button" @click="showcaseSide = 'outside'"
+                                        :class="showcaseSide === 'outside' ? 'bg-indigo-600 text-white' : 'text-slate-600 dark:text-slate-300'"
+                                        class="px-3 py-1 rounded-lg text-[11px] font-bold transition">Outside (Print)</button>
+                                    <button type="button" @click="showcaseSide = 'inside'"
+                                        :class="showcaseSide === 'inside' ? 'bg-amber-500 text-white' : 'text-slate-600 dark:text-slate-300'"
+                                        class="px-3 py-1 rounded-lg text-[11px] font-bold transition">Inside (Mirrored)</button>
+                                </div>
                             </div>
-                            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
-                                <div class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">DXF</div>
-                                <div class="text-[10px] text-slate-500 mt-0.5">CUT / FOLD</div>
-                            </div>
-                            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
-                                <div class="text-xs font-mono font-bold text-rose-600 dark:text-rose-400">PDF</div>
-                                <div class="text-[10px] text-slate-500 mt-0.5">1:1 &amp; Tiled</div>
-                            </div>
-                            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
-                                <div class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">PNG</div>
-                                <div class="text-[10px] text-slate-500 mt-0.5">300 DPI Proof</div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-stretch">
+                                <!-- Mockup Layer Stack Visual -->
+                                <div class="sm:col-span-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-3 space-y-2">
+                                    <div class="text-[10px] font-mono font-bold uppercase text-slate-400">Layer Stack</div>
+                                    <div :class="showcaseSide === 'outside' ? 'border-indigo-400 bg-indigo-50/60 dark:bg-indigo-950/40' : 'border-slate-200 dark:border-slate-800 opacity-55'"
+                                        class="p-2 rounded-lg border flex items-center justify-between gap-2 transition">
+                                        <div class="min-w-0">
+                                            <div class="text-[11px] font-bold text-slate-800 dark:text-slate-100 truncate">Shipping Label 4×6"</div>
+                                            <div class="text-[9px] text-slate-400">Lid Panel</div>
+                                        </div>
+                                        <span class="px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[9px] font-mono font-bold">OUT</span>
+                                    </div>
+                                    <div :class="showcaseSide === 'inside' ? 'border-amber-400 bg-amber-50/70 dark:bg-amber-950/40' : 'border-slate-200 dark:border-slate-800 opacity-55'"
+                                        class="p-2 rounded-lg border flex items-center justify-between gap-2 transition">
+                                        <div class="min-w-0">
+                                            <div class="text-[11px] font-bold text-slate-800 dark:text-slate-100 truncate">Thank You + QR</div>
+                                            <div class="text-[9px] text-slate-400">Inner Lid</div>
+                                        </div>
+                                        <span class="px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-[9px] font-mono font-bold">IN</span>
+                                    </div>
+                                    <div class="p-2 rounded-lg border border-fuchsia-300/80 dark:border-fuchsia-800/70 bg-fuchsia-50/50 dark:bg-fuchsia-950/30 flex items-center justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <div class="text-[11px] font-bold text-slate-800 dark:text-slate-100 truncate">Full Offset Color</div>
+                                            <div class="text-[9px] text-slate-400">Full Sheet</div>
+                                        </div>
+                                        <span class="px-1.5 py-0.5 rounded bg-fuchsia-100 dark:bg-fuchsia-950 text-fuchsia-700 dark:text-fuchsia-300 text-[9px] font-mono font-bold">BOTH</span>
+                                    </div>
+                                </div>
+
+                                <!-- Visual Sheet Side Canvas -->
+                                <div class="sm:col-span-7 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between relative overflow-hidden">
+                                    <div x-show="showcaseSide === 'outside'" class="space-y-3">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-[10px] font-mono font-bold text-indigo-600 dark:text-indigo-400">OUTSIDE · LID PANEL</span>
+                                            <span class="text-[10px] font-mono text-slate-400">220 × 160 mm</span>
+                                        </div>
+                                        <div class="rounded-xl bg-[#f5efe6] dark:bg-slate-800 border-2 border-dashed border-rose-400/70 p-3.5 space-y-2.5">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <div class="px-2.5 py-1 rounded bg-slate-900 text-white text-[10px] font-extrabold tracking-wide">BOXY STUDIO</div>
+                                                <span class="px-2 py-0.5 rounded border border-slate-700/60 dark:border-slate-400 text-[9px] font-mono font-bold text-slate-700 dark:text-slate-200">FRAGILE</span>
+                                            </div>
+                                            <div class="bg-white rounded-lg border border-slate-900 p-2.5 text-slate-900 space-y-1.5 shadow-xs">
+                                                <div class="flex items-center justify-between bg-slate-900 text-white px-2 py-0.5 rounded text-[9px] font-extrabold">
+                                                    <span>PRIORITY EXPRESS</span>
+                                                    <span class="font-mono">P</span>
+                                                </div>
+                                                <div class="text-[9px] leading-tight font-semibold">JANE DOE · 42 DESIGN BLVD, SF</div>
+                                                <div class="h-4 flex items-end gap-[2px] pt-1">
+                                                    <span class="w-1 h-full bg-slate-900"></span><span class="w-0.5 h-full bg-slate-900"></span><span class="w-1.5 h-full bg-slate-900"></span><span class="w-0.5 h-full bg-slate-900"></span><span class="w-1 h-full bg-slate-900"></span><span class="w-2 h-full bg-slate-900"></span><span class="w-0.5 h-full bg-slate-900"></span><span class="w-1 h-full bg-slate-900"></span><span class="w-1.5 h-full bg-slate-900"></span><span class="w-0.5 h-full bg-slate-900"></span><span class="w-1 h-full bg-slate-900"></span><span class="w-0.5 h-full bg-slate-900"></span><span class="w-1.5 h-full bg-slate-900"></span><span class="w-1 h-full bg-slate-900"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div x-show="showcaseSide === 'inside'" x-cloak class="space-y-3">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-[10px] font-mono font-bold text-amber-600 dark:text-amber-400">INSIDE · MIRRORED BACK PRINT</span>
+                                            <span class="text-[10px] font-mono text-slate-400">DUPLEX READY</span>
+                                        </div>
+                                        <div class="rounded-xl bg-[#f5efe6] dark:bg-slate-800 border-2 border-dashed border-amber-500/80 p-4 flex items-center justify-between gap-3">
+                                            <div class="space-y-1">
+                                                <div class="text-xs font-extrabold text-slate-900 dark:text-white">THANK YOU FOR</div>
+                                                <div class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">YOUR ORDER!</div>
+                                                <div class="text-[10px] text-slate-500 dark:text-slate-400">Scan to unlock 15% off →</div>
+                                            </div>
+                                            <!-- Crisp QR Preview -->
+                                            <div class="w-14 h-14 bg-white p-1.5 rounded-lg border border-slate-300 shrink-0 grid grid-cols-5 gap-0.5">
+                                                <span class="bg-slate-900 rounded-[1px]"></span><span class="bg-slate-900 rounded-[1px]"></span><span class="bg-transparent"></span><span class="bg-slate-900 rounded-[1px]"></span><span class="bg-slate-900 rounded-[1px]"></span>
+                                                <span class="bg-slate-900 rounded-[1px]"></span><span class="bg-transparent"></span><span class="bg-slate-900 rounded-[1px]"></span><span class="bg-transparent"></span><span class="bg-slate-900 rounded-[1px]"></span>
+                                                <span class="bg-transparent"></span><span class="bg-slate-900 rounded-[1px]"></span><span class="bg-slate-900 rounded-[1px]"></span><span class="bg-slate-900 rounded-[1px]"></span><span class="bg-transparent"></span>
+                                                <span class="bg-slate-900 rounded-[1px]"></span><span class="bg-transparent"></span><span class="bg-slate-900 rounded-[1px]"></span><span class="bg-transparent"></span><span class="bg-slate-900 rounded-[1px]"></span>
+                                                <span class="bg-slate-900 rounded-[1px]"></span><span class="bg-slate-900 rounded-[1px]"></span><span class="bg-transparent"></span><span class="bg-slate-900 rounded-[1px]"></span><span class="bg-slate-900 rounded-[1px]"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
+                    </div>
+
+                    <!-- TAB 2: PARAMETRIC 2D CAD & SHEET FIT -->
+                    <div x-show="activeFeatureTab === 'cad'" x-cloak class="p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-5 space-y-5">
+                            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
+                                <span>Precision 2D Drafting Engine</span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug">
+                                Industry-standard Cut, Crease, Bleed &amp; Sheet-Fit CAD
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Pan, scroll-zoom to cursor, and pinch-zoom across a 10mm/50mm drafting grid. Every parameter pairs a smooth slider with an exact numeric box supporting instant <span class="font-mono font-semibold">mm / cm / in</span> unit conversion and real-time paper yield checks.
+                            </p>
+                            <div class="grid grid-cols-3 gap-2 pt-1">
+                                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                                    <div class="text-[10px] text-slate-400">Units</div>
+                                    <div class="text-xs font-mono font-bold text-slate-800 dark:text-white mt-0.5">mm · cm · in</div>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                                    <div class="text-[10px] text-slate-400">Bleed</div>
+                                    <div class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">+3 mm Layer</div>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                                    <div class="text-[10px] text-slate-400">Sheets</div>
+                                    <div class="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">A4 → B2</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive CAD Color Scheme & Sheet Fit Demo -->
+                        <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 cad-backdrop p-4 sm:p-5 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400">COLOR SCHEME PREVIEW</span>
+                                <div class="inline-flex bg-white dark:bg-slate-900 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700">
+                                    <button type="button" @click="showcaseScheme = 'print'"
+                                        :class="showcaseScheme === 'print' ? 'bg-indigo-600 text-white' : 'text-slate-600 dark:text-slate-300'"
+                                        class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">Print Standard</button>
+                                    <button type="button" @click="showcaseScheme = 'blueprint'"
+                                        :class="showcaseScheme === 'blueprint' ? 'bg-indigo-600 text-white' : 'text-slate-600 dark:text-slate-300'"
+                                        class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">Studio Classic</button>
+                                    <button type="button" @click="showcaseScheme = 'laser'"
+                                        :class="showcaseScheme === 'laser' ? 'bg-indigo-600 text-white' : 'text-slate-600 dark:text-slate-300'"
+                                        class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">Laser RGB</button>
+                                </div>
+                            </div>
+
+                            <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col items-center justify-center">
+                                <svg viewBox="0 0 360 175" class="w-full max-w-md h-auto">
+                                    <!-- Bleed -->
+                                    <rect x="26" y="14" width="308" height="146" rx="3" fill="none" stroke="#10b981" stroke-width="1.2" stroke-dasharray="4,3"/>
+                                    <!-- Cut Outline -->
+                                    <path d="M 34 48 L 82 48 L 82 22 L 178 22 L 178 48 L 226 48 L 226 22 L 322 22 L 322 48 L 322 126 L 226 126 L 226 152 L 178 152 L 178 126 L 82 126 L 82 152 L 34 152 Z"
+                                        fill="rgba(99,102,241,0.06)"
+                                        :stroke="showcaseScheme === 'print' ? '#e11d48' : (showcaseScheme === 'laser' ? '#ff0000' : (darkMode ? '#f8fafc' : '#0f172a'))"
+                                        stroke-width="2" stroke-linejoin="round"/>
+                                    <!-- Fold Lines -->
+                                    <g :stroke="showcaseScheme === 'laser' ? '#0000ff' : '#2563eb'" stroke-width="1.4" stroke-dasharray="6,4">
+                                        <line x1="82" y1="48" x2="82" y2="126"/>
+                                        <line x1="178" y1="48" x2="178" y2="126"/>
+                                        <line x1="226" y1="48" x2="226" y2="126"/>
+                                        <line x1="82" y1="48" x2="178" y2="48"/>
+                                        <line x1="226" y1="48" x2="322" y2="48"/>
+                                        <line x1="82" y1="126" x2="178" y2="126"/>
+                                        <line x1="226" y1="126" x2="322" y2="126"/>
+                                    </g>
+                                    <!-- Dimension Guide -->
+                                    <g stroke="#94a3b8" stroke-width="1">
+                                        <line x1="34" y1="8" x2="322" y2="8"/>
+                                        <line x1="34" y1="4" x2="34" y2="12"/>
+                                        <line x1="322" y1="4" x2="322" y2="12"/>
+                                    </g>
+                                    <text x="178" y="10" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600">Blank W: 312.0 mm</text>
+                                </svg>
+                                <div class="flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-slate-100 dark:border-slate-800 w-full">
+                                    <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-mono text-slate-400">A4</span>
+                                    <span class="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[10px] font-mono font-bold">A3 ✓</span>
+                                    <span class="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[10px] font-mono font-bold">SRA3 ✓</span>
+                                    <span class="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[10px] font-mono font-bold">A2 ✓</span>
+                                    <span class="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[10px] font-mono font-bold">B2 ✓</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: PANEL-FOR-PANEL 3D FOLDING -->
+                    <div x-show="activeFeatureTab === 'fold3d'" x-cloak class="p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-5 space-y-5">
+                            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold">
+                                <span>Zero-Dependency 3D Engine</span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug">
+                                Verify every wall, lock tab, and tuck flap in real-time 3D
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Every single panel and flap in the 2D dieline has a 1-to-1 hinged counterpart in 3D with physical inward board clearance and plane-side occlusion sorting—so tucked flaps stay hidden inside exterior walls from every angle.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <button type="button" @click="openQuick3D(styles.find(s => s.id === 'fefco-0476') || styles[0])"
+                                    class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition">
+                                    Inspect Octagonal 0476 in 3D
+                                </button>
+                                <button type="button" @click="openQuick3D(styles.find(s => s.id === 'fefco-0485') || styles[0])"
+                                    class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-indigo-400 text-slate-700 dark:text-slate-200 text-xs font-bold transition">
+                                    Inspect Display 0485 in 3D
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-4 space-y-2">
+                                <div class="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400">0% → 100% STAGGERED</div>
+                                <div class="text-sm font-bold text-slate-900 dark:text-white">Realistic Fold Sequence</div>
+                                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Walls rise first, dust flaps and corner tabs tuck inward next, and roll-over fronts or hinged lids lock into place last.</p>
+                            </div>
+                            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-4 space-y-2">
+                                <div class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400">5 BOARD FINISHES</div>
+                                <div class="text-sm font-bold text-slate-900 dark:text-white">Studio Board Swatches</div>
+                                <div class="flex items-center gap-2 pt-1">
+                                    <span class="w-5 h-5 rounded-full bg-[#cca272] border border-black/15" title="Kraft"></span>
+                                    <span class="w-5 h-5 rounded-full bg-[#f1f5f9] border border-black/15" title="Matte White"></span>
+                                    <span class="w-5 h-5 rounded-full bg-[#334155] border border-black/15" title="Matte Black"></span>
+                                    <span class="w-5 h-5 rounded-full bg-[#94bca6] border border-black/15" title="Sage"></span>
+                                    <span class="w-5 h-5 rounded-full bg-[#3b82f6] border border-black/15" title="CAD Blueprint"></span>
+                                </div>
+                            </div>
+                            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-4 space-y-2">
+                                <div class="text-xs font-mono font-bold text-fuchsia-600 dark:text-fuchsia-400">LIVE UV TEXTURES</div>
+                                <div class="text-sm font-bold text-slate-900 dark:text-white">Right-Reading Both Sides</div>
+                                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Mockup layers map live onto the 3D faces with separate Outside and Inside textures and directional 3D lighting.</p>
+                            </div>
+                            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-4 space-y-2">
+                                <div class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">SPLIT WORKSPACE</div>
+                                <div class="text-sm font-bold text-slate-900 dark:text-white">2D CAD + 3D Side-by-Side</div>
+                                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Edit any slider or artwork layer on desktop Split Mode and watch the flat blank and folded 3D box update simultaneously.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: PRODUCTION EXPORTS -->
+                    <div x-show="activeFeatureTab === 'exports'" x-cloak class="p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-5 space-y-5">
+                            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 text-[11px] font-bold">
+                                <span>Print Shop, Laser &amp; Home Printer</span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug">
+                                Export true 1:1 millimeter files—with or without artwork
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Whether you're sending a DXF to a laser cutter, opening layered SVG curves in Illustrator, printing a 2-page duplex Outside/Inside PDF, or taping together a tiled A4 prototype at home, every coordinate stays exact to 1:1 scale.
+                            </p>
+                        </div>
+
+                        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="p-4 rounded-2xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/50 dark:bg-indigo-950/30 space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-extrabold text-indigo-700 dark:text-indigo-300">Layered Vector SVG</span>
+                                    <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 font-bold">1:1 mm</span>
+                                </div>
+                                <p class="text-xs text-slate-600 dark:text-slate-400">Named groups (<code class="font-mono text-[11px]">#layer-cut</code>, <code class="font-mono text-[11px]">#layer-fold</code>, <code class="font-mono text-[11px]">#layer-bleed</code>, <code class="font-mono text-[11px]">#layer-artwork</code>) for Illustrator, Inkscape &amp; Cricut.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/50 dark:bg-emerald-950/30 space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-extrabold text-emerald-700 dark:text-emerald-300">AutoCAD DXF</span>
+                                    <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 font-bold">$INSUNITS=4</span>
+                                </div>
+                                <p class="text-xs text-slate-600 dark:text-slate-400">Millimeter CAD layers (<code class="font-mono text-[11px]">CUT</code>, <code class="font-mono text-[11px]">FOLD</code>, <code class="font-mono text-[11px]">PERF</code>, <code class="font-mono text-[11px]">BLEED</code>) with dashed crease linetypes and smooth tessellated curves.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl border border-rose-200 dark:border-rose-800/70 bg-rose-50/50 dark:bg-rose-950/30 space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-extrabold text-rose-700 dark:text-rose-300">Vector &amp; Tiled PDF</span>
+                                    <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 font-bold">Duplex / A4</span>
+                                </div>
+                                <p class="text-xs text-slate-600 dark:text-slate-400">Single 1:1 artboard, 2-page Outside + Mirrored Inside duplex PDF, or Tiled A4 / US Letter with registration crosshairs &amp; 50mm scale bar.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/50 dark:bg-amber-950/30 space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-extrabold text-amber-700 dark:text-amber-300">300 DPI PNG &amp; JSON</span>
+                                    <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-400 font-bold">Proof + Spec</span>
+                                </div>
+                                <p class="text-xs text-slate-600 dark:text-slate-400">High-res artwork proofs (with or without dielines), portable <code class="font-mono text-[11px]">.json</code> specs, browser-saved templates, and shareable URLs.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Complete Feature Matrix Grid (6 Scannable Cards) -->
+                <div id="exports" class="scroll-mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-2.5 shadow-2xs">
+                        <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                        </div>
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Sliders + Exact Number Inputs</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Every dimension and mockup offset pairs a responsive slider with direct numeric entry and live <span class="font-mono">mm / cm / in</span> conversion.</p>
+                    </div>
+
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-2.5 shadow-2xs">
+                        <div class="w-9 h-9 rounded-xl bg-fuchsia-50 dark:bg-fuchsia-950/70 text-fuchsia-600 dark:text-fuchsia-400 flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+                        </div>
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Live Phone-Scannable QR &amp; Stamps</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Type any URL or SKU to generate real ISO/IEC 18004 vector QR codes with quiet-zone backing, plus Fragile, Recycle, Keep Dry &amp; Barcodes.</p>
+                    </div>
+
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-2.5 shadow-2xs">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
+                        </div>
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-white">8 Official FEFCO + 6 Specialty Styles</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Covers FEFCO <span class="font-mono">0216, 0227, 0427, 0444, 0462, 0475, 0476, 0485</span> plus Tuck End, Hexagons, Triangular Prism, Pillow &amp; Sleeve Tray.</p>
+                    </div>
+
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-2.5 shadow-2xs">
+                        <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                        </div>
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Live Blank Area &amp; Volume Specs</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Instantly calculates flat sheet dimensions, board area (m²), internal volume (mL / L), and standard paper sheet fit overlays.</p>
+                    </div>
+
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-2.5 shadow-2xs">
+                        <div class="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                        </div>
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Touch, Mobile &amp; Dark Studio</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Responsive bottom-sheet drawer with canvas peek mode, pinch-to-zoom 2D &amp; 3D viewports, and full Light/Dark theme sync.</p>
+                    </div>
+
+                    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-2.5 shadow-2xs">
+                        <div class="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                        </div>
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-white">100% Local, Private &amp; Open-Source</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Your artwork and box dimensions never leave your device. Save templates locally, share via URL, or open directly from disk with zero build step.</p>
                     </div>
                 </div>
             </section>
@@ -627,6 +921,17 @@
                     { id: 'charcoal', name: 'Matte Black', swatch: '#334155' },
                     { id: 'sage', name: 'Sage Carton', swatch: '#94bca6' },
                     { id: 'wireframe', name: 'CAD Blueprint', swatch: '#3b82f6' }
+                ],
+
+                // Interactive Feature Showcase State
+                activeFeatureTab: 'mockup',
+                showcaseSide: 'outside',
+                showcaseScheme: 'print',
+                featureTabs: [
+                    { id: 'mockup', title: 'Dual-Sided Mockups', subtitle: 'Outside, Inside & QR' },
+                    { id: 'cad', title: '2D CAD & Sheet Fit', subtitle: 'Cut, Crease & Bleed' },
+                    { id: 'fold3d', title: '3D Fold Inspector', subtitle: '0%–100% Live Folding' },
+                    { id: 'exports', title: '1:1 CAD Exports', subtitle: 'SVG, DXF, Duplex PDF' }
                 ],
 
                 // Quick 3D Preview Modal State
